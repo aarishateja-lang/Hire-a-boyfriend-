@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rent-A-Boyfriend | M. Harsha Teja</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose: #e8495a;
+      --blush: #fce4ec;
+      --cream: #fffdf9;
+      --deep: #1a0a0e;
+      --gold: #c9973a;
+      --muted: #7a5a62;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--deep);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a0a0e 0%, #3b1019 50%, #1a0a0e 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(232,73,90,0.18) 0%, transparent 70%);
+      top: -100px; left: -100px;
+      border-radius: 50%;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(201,151,58,0.12) 0%, transparent 70%);
+      bottom: -80px; right: -80px;
+      border-radius: 50%;
+      animation: pulse 8s ease-in-out infinite reverse;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(232,73,90,0.15);
+      border: 1px solid rgba(232,73,90,0.4);
+      color: #f08090;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      color: #fff;
+      line-height: 1.1;
+      animation: fadeUp 0.9s ease 0.1s both;
+    }
+    .hero h1 em {
+      color: var(--rose);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 480px;
+      margin: 1.5rem auto 2.5rem;
+      line-height: 1.7;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp 1s ease 0.35s both;
+    }
+
+    .btn {
+      padding: 0.85rem 2.2rem;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--rose);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(232,73,90,0.4);
+    }
+    .btn-primary:hover { box-shadow: 0 12px 32px rgba(232,73,90,0.55); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: #fff;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.7); }
+
+    .hearts-row {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 0.5rem;
+      animation: fadeUp 1s ease 0.5s both;
+    }
+    .hearts-row span { font-size: 1.3rem; animation: heartbeat 2s ease-in-out infinite; }
+    .hearts-row span:nth-child(2) { animation-delay: 0.3s; }
+    .hearts-row span:nth-child(3) { animation-delay: 0.6s; }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── PROFILE ── */
+    .section { padding: 5rem 1.5rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-body {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 560px;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media(max-width: 640px) { .profile-grid { grid-template-columns: 1fr; } }
+
+    .profile-avatar {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 3/4;
+      background: linear-gradient(145deg, #fce4ec, #f48fb1);
+      border-radius: 24px 8px 24px 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8rem;
+      box-shadow: 12px 12px 0 var(--rose);
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-avatar::after {
+      content: 'M.H.T';
+      position: absolute; bottom: 1rem; right: 1rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.1em;
+    }
+
+    .profile-info { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .info-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.2rem 1.5rem;
+      border-left: 4px solid var(--rose);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+    .info-card:hover { transform: translateX(4px); }
+    .info-card .label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+    .info-card .value { font-size: 1.05rem; font-weight: 500; }
+    .info-card .value a { color: var(--rose); text-decoration: none; }
+    .info-card .value a:hover { text-decoration: underline; }
+
+    /* ── PACKAGES ── */
+    .packages-bg { background: linear-gradient(160deg, #fff5f6 0%, var(--cream) 100%); }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .pkg-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      position: relative;
+      transition: transform 0.25s, box-shadow 0.25s;
+      border: 2px solid transparent;
+    }
+    .pkg-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(232,73,90,0.15);
+      border-color: var(--rose);
+    }
+    .pkg-card.featured {
+      background: linear-gradient(145deg, #1a0a0e, #3b1019);
+      color: #fff;
+    }
+    .pkg-card.featured .pkg-price,
+    .pkg-card.featured .pkg-desc { color: rgba(255,255,255,0.75); }
+    .pkg-card.featured .pkg-feature { border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); }
+
+    .pkg-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.8rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+
+    .pkg-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 0.3rem; }
+    .pkg-price { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .pkg-price strong { font-size: 2rem; color: var(--deep); font-family: 'Playfair Display', serif; }
+    .pkg-card.featured .pkg-price strong { color: #fff; }
+
+    .pkg-feature {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid #f0e8ea;
+      font-size: 0.9rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .pkg-feature::before { content: '♥'; color: var(--rose); font-size: 0.75rem; }
+    .pkg-desc { font-size: 0.85rem; color: var(--muted); margin-top: 1rem; }
+
+    .pkg-btn {
+      display: block;
+      width: 100%;
+      margin-top: 1.5rem;
+      padding: 0.85rem;
+      border-radius: 50px;
+      text-align: center;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .pkg-btn:hover { transform: translateY(-2px); }
+    .pkg-btn-light { background: var(--blush); color: var(--rose); }
+    .pkg-btn-dark { background: var(--rose); color: #fff; box-shadow: 0 6px 20px rgba(232,73,90,0.35); }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-top: 3rem;
+    }
+
+    .svc-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+    .svc-card:hover { transform: translateY(-4px); }
+    .svc-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .svc-name { font-weight: 600; margin-bottom: 0.4rem; }
+    .svc-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── CONTACT ── */
+    .contact-box {
+      background: linear-gradient(135deg, #1a0a0e, #3b1019);
+      border-radius: 24px;
+      padding: 3.5rem 3rem;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-box::before {
+      content: '♥';
+      position: absolute;
+      font-size: 20rem;
+      opacity: 0.03;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .contact-box h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .contact-box p { color: rgba(255,255,255,0.6); margin-bottom: 2rem; }
+
+    .contact-details {
+      display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem;
+    }
+    .contact-chip {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+    }
+    .contact-chip a { color: #fff; text-decoration: none; }
+    .contact-chip a:hover { color: #f08090; }
+
+    /* ── TERMS ── */
+    .terms-section { background: #fff5f6; }
+    .terms-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      margin-top: 2.5rem;
+    }
+    .terms-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: var(--rose);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .terms-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2rem; }
+    .terms-list li {
+      padding-left: 1.5rem;
+      position: relative;
+      line-height: 1.7;
+      font-size: 0.92rem;
+      color: #444;
+    }
+    .terms-list li::before {
+      content: '§';
+      position: absolute; left: 0;
+      color: var(--rose);
+      font-weight: 700;
+    }
+    .terms-notice {
+      background: var(--blush);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-left: 3px solid var(--rose);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.83rem;
+    }
+    footer span { color: var(--rose); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 24px;
+      padding: 2.5rem;
+      max-width: 440px; width: 100%;
+      position: relative;
+      animation: scaleIn 0.3s ease;
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-close {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted);
+    }
+    .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .modal p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .modal input, .modal textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #e8d8da;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .modal input:focus, .modal textarea:focus { border-color: var(--rose); }
+    .modal textarea { height: 100px; resize: none; }
+    .modal .btn-primary { width: 100%; text-align: center; border-radius: 10px; display: block; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ Premium Companion Service ✦</div>
+  <h1>Your Perfect<br/><em>Boyfriend</em><br/>For Rent</h1>
+  <p class="hero-sub">Charming, attentive, and fun — hire a companion for any occasion. Events, outings, or just a lovely day out.</p>
+  <div class="hero-cta">
+    <a href="#packages" class="btn btn-primary">View Packages</a>
+    <a href="#contact" class="btn btn-outline">Call Now</a>
+  </div>
+  <div class="hearts-row">
+    <span>🤍</span><span>❤️</span><span>🤍</span>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="section">
+  <div class="container">
+    <div class="profile-grid">
+      <div>
+        <div class="profile-avatar">🧑‍💼</div>
+      </div>
+      <div class="profile-info">
+        <div>
+          <p class="section-label">Meet Your Companion</p>
+          <h2 class="section-title">M. Harsha Teja</h2>
+          <p class="section-body">Warm, witty, and wonderfully attentive. Available for social events, movies, dinners, and everything in between. Your happiness is the priority.</p>
+        </div>
+        <div class="info-card">
+          <div class="label">Full Name</div>
+          <div class="value">M. Harsha Teja</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Contact / Mobile</div>
+          <div class="value"><a href="tel:8660484304">📞 8660484304</a></div>
+        </div>
+        <div class="info-card">
+          <div class="label">Availability</div>
+          <div class="value">Mon – Sun, 9 AM – 9 PM</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Speciality</div>
+          <div class="value">Events, Dining, Movies & Outings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section packages-bg">
+  <div class="container">
+    <p class="section-label">What's Included</p>
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-grid">
+      <div class="svc-card">
+        <div class="svc-icon">🍽️</div>
+        <div class="svc-name">Dinner Dates</div>
+        <div class="svc-desc">Fine dining or casual cafes — great conversation guaranteed.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🎬</div>
+        <div class="svc-name">Movie Outings</div>
+        <div class="svc-desc">Your plus-one for any film, at the cinema or streaming nights.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🎉</div>
+        <div class="svc-name">Social Events</div>
+        <div class="svc-desc">Parties, family functions, weddings — show up with confidence.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🛍️</div>
+        <div class="svc-name">Shopping Trips</div>
+        <div class="svc-desc">An honest second opinion and someone to carry the bags.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🌳</div>
+        <div class="svc-name">Outdoor Walks</div>
+        <div class="svc-desc">Parks, nature trails, city strolls — fresh air & good company.</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">📞</div>
+        <div class="svc-name">Virtual Company</div>
+        <div class="svc-desc">Video calls, voice chats — companionship without leaving home.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="section" id="packages">
+  <div class="container">
+    <p class="section-label">Pricing Plans</p>
+    <h2 class="section-title">Choose Your Package</h2>
+    <div class="packages-grid">
+
+      <div class="pkg-card">
+        <div class="pkg-name">Casual Hangout</div>
+        <div class="pkg-price"><strong>₹499</strong> / 2 hrs</div>
+        <div class="pkg-feature">2-hour outing</div>
+        <div class="pkg-feature">Movie or café visit</div>
+        <div class="pkg-feature">Fun conversation</div>
+        <div class="pkg-feature">No extensions</div>
+        <div class="pkg-desc">Perfect for a quick, cheerful outing.</div>
+        <button class="pkg-btn pkg-btn-light" onclick="openModal('Casual Hangout – ₹499')">Book Now</button>
+      </div>
+
+      <div class="pkg-card featured">
+        <div class="pkg-badge">⭐ Most Popular</div>
+        <div class="pkg-name">Day Companion</div>
+        <div class="pkg-price"><strong>₹999</strong> / full day</div>
+        <div class="pkg-feature">Up to 8 hours</div>
+        <div class="pkg-feature">Dining + activities</div>
+        <div class="pkg-feature">Social event ready</div>
+        <div class="pkg-feature">Photo-worthy moments</div>
+        <div class="pkg-desc">The full experience — a genuinely great day out.</div>
+        <button class="pkg-btn pkg-btn-dark" onclick="openModal('Day Companion – ₹999')">Book Now</button>
+      </div>
+
+      <div class="pkg-card">
+        <div class="pkg-name">Weekend Getaway</div>
+        <div class="pkg-price"><strong>₹1,999</strong> / weekend</div>
+        <div class="pkg-feature">2 full days</div>
+        <div class="pkg-feature">Travel companion</div>
+        <div class="pkg-feature">Events & dining</div>
+        <div class="pkg-feature">Priority scheduling</div>
+        <div class="pkg-desc">Ideal for trips, events, or family occasions.</div>
+        <button class="pkg-btn pkg-btn-light" onclick="openModal('Weekend Getaway – ₹1,999')">Book Now</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <h2>Ready to Book?</h2>
+      <p>Reach out directly — it's simple, friendly, and no commitment needed just to enquire.</p>
+      <div class="contact-details">
+        <div class="contact-chip">📛 <span>M. Harsha Teja</span></div>
+        <div class="contact-chip">📞 <a href="tel:8660484304">8660484304</a></div>
+      </div>
+      <button class="btn btn-primary" onclick="openModal('General Enquiry')">Send an Enquiry</button>
+    </div>
+  </div>
+</section>
+
+<!-- TERMS & CONDITIONS -->
+<section class="section terms-section" id="terms">
+  <div class="container">
+    <p class="section-label">Legal</p>
+    <h2 class="section-title">Terms & Conditions</h2>
+    <div class="terms-box">
+
+      <h3>📋 General Rules</h3>
+      <ul class="terms-list">
+        <li>This service is strictly platonic and companionship-based. No romantic or physical relationship is implied, offered, or guaranteed.</li>
+        <li>All bookings must be made at least 24 hours in advance via call or message to the listed mobile number.</li>
+        <li>The client must be 18 years of age or older to avail any service.</li>
+        <li>All meeting locations must be public places (restaurants, malls, parks, event venues). Private residences are not permitted.</li>
+        <li>Payment is to be made in full before the commencement of any service session.</li>
+      </ul>
+
+      <h3>⏰ Cancellation & Refunds</h3>
+      <ul class="terms-list">
+        <li>Cancellations made more than 12 hours before the scheduled time will receive a 100% refund.</li>
+        <li>Cancellations within 12 hours of the booking will forfeit 50% of the booking amount.</li>
+        <li>No-shows without prior notice will not be refunded.</li>
+        <li>M. Harsha Teja reserves the right to cancel a booking for any reason, with a full refund issued to the client.</li>
+      </ul>
+
+      <h3>🤝 Conduct & Boundaries</h3>
+      <ul class="terms-list">
+        <li>Respectful and courteous behaviour is mandatory at all times from both parties.</li>
+        <li>Any form of harassment, inappropriate contact, or violation of boundaries will result in immediate termination of the session with no refund.</li>
+        <li>The companion (M. Harsha Teja) has the right to end any session if they feel unsafe or uncomfortable.</li>
+        <li>Clients are responsible for all activity-related costs (food, tickets, travel) unless otherwise agreed in writing.</li>
+      </ul>
+
+      <h3>📷 Privacy</h3>
+      <ul class="terms-list">
+        <li>Photos may be taken during outings for personal use only. Posting on public social media requires prior written consent.</li>
+        <li>All personal information shared by the client is kept strictly confidential and will not be disclosed to third parties.</li>
+        <li>The companion's personal contact information (beyond what is listed publicly) will not be shared.</li>
+      </ul>
+
+      <h3>⚠️ Limitation of Liability</h3>
+      <ul class="terms-list">
+        <li>This service does not guarantee emotional compatibility or any specific outcome from the companionship experience.</li>
+        <li>M. Harsha Teja is not liable for any personal injury, property damage, or emotional distress arising from the sessions.</li>
+        <li>These terms are subject to change without prior notice. The version active at the time of booking shall apply.</li>
+      </ul>
+
+      <div class="terms-notice">
+        ⚠️ By booking any service, you confirm you have read, understood, and agreed to all the above Terms & Conditions. This is a fun, safe, and respectful companionship service only.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>M. Harsha Teja</span> — Rent-A-Boyfriend ♥ All Rights Reserved</p>
+  <p style="margin-top:0.4rem;">📞 8660484304 &nbsp;|&nbsp; Made with ❤️</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOnOverlay(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Book a Session 💌</h3>
+    <p id="modal-package">Fill in your details and we'll get back to you soon!</p>
+    <input type="text" placeholder="Your Name" id="m-name"/>
+    <input type="tel" placeholder="Your Mobile Number" id="m-phone"/>
+    <textarea placeholder="Message / Preferred date & time..."></textarea>
+    <button class="btn btn-primary" onclick="submitBooking()">Send Booking Request</button>
+  </div>
+</div>
+
+<script>
+  function openModal(pkg) {
+    document.getElementById('modal-package').textContent = '📦 Package: ' + pkg;
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+  }
+  function closeModalOnOverlay(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+  function submitBooking() {
+    const name = document.getElementById('m-name').value.trim();
+    const phone = document.getElementById('m-phone').value.trim();
+    if (!name || !phone) { alert('Please fill in your name and phone number.'); return; }
+    alert('✅ Booking request sent! M. Harsha Teja will contact you at ' + phone + ' shortly. 💌');
+    closeModal();
+  }
+
+  // smooth anchor scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
